@@ -21,7 +21,7 @@ const decompress = async () => {
     await pipeline(readStream, gunzipStream, writeStream);
     console.log(`File decompressed successfully to ${outputFilePath}`);
   } catch (error) {
-    console.error(`Error decompressing file: ${error.message}`);
+    throw new Error(`FS operation failed: ${error.message}`);
   }
 };
 

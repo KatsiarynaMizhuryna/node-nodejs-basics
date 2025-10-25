@@ -19,7 +19,7 @@ const write = async () => {
   });
 
   writeStream.on("error", (error) => {
-    console.error(`Error writing to file: ${error.message}`);
+    reject(new Error(`FS operation failed: ${error.message}`));
   });
 };
 

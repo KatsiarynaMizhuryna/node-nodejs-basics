@@ -15,18 +15,17 @@ const rename = async () => {
   try {
     await fs.access(sourceFilePath, fs.constants.F_OK);
     await fs.rename(sourceFilePath, destinationFilePath);
+
     console.log(
-      console.log(
-        `File renamed successfully: ${sourceFileName} -> ${destinationFileName}`
-      )
+      `File renamed successfully: ${sourceFileName} -> ${destinationFileName}`
     );
   } catch (error) {
     if (error.code === "ENOENT") {
-      console.error("FS operation failed: Source file does not exist");
+      throw new Error("FS operation failed: Source file does not exist");
     } else if (error.code === "EEXIST") {
-      console.error("FS operation failed: Destination file already exists");
+      throw new Error("FS operation failed: Destination file already exists");
     } else {
-      console.error(error.message);
+      throw error;
     }
   }
 };

@@ -21,7 +21,7 @@ const compress = async () => {
     await pipeline(readStream, gzipStream, writeStream);
     console.log(`File compressed successfully to ${outputFilePath}`);
   } catch (error) {
-    console.error(`Error compressing file: ${error.message}`);
+    throw new Error(`FS operation failed: ${error.message}`);
   }
 };
 

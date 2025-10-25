@@ -38,7 +38,7 @@ const copy = async () => {
     });
     console.log("Folder copied successfully: files_copy");
   } catch (err) {
-    console.error(err.message);
+    throw err;
   }
 };
 
